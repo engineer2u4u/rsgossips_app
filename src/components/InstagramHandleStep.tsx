@@ -27,6 +27,10 @@ export interface HandleProfile {
   followersCount?: number;
   followsCount?: number;
   mediaCount?: number;
+  /** Public engagement, computed by instagram-lookup from recent media. */
+  engagementRate?: number;
+  avgLikes?: number;
+  avgComments?: number;
 }
 
 interface Props {
@@ -54,6 +58,9 @@ interface LookupResponse {
     followers_count: number;
     follows_count: number;
     media_count: number;
+    engagement_rate?: number;
+    avg_likes?: number;
+    avg_comments?: number;
   };
 }
 
@@ -155,6 +162,13 @@ export default function InstagramHandleStep({onNext, onConnectInstead, initialHa
         followersCount: preview.followers_count || 0,
         followsCount: preview.follows_count || 0,
         mediaCount: preview.media_count || 0,
+        // Dropping these left a self-declared creator with a blank
+        // engagement rate, which the campaign match, the applicant match
+        // score and brand-search sorting all read — so they scored worse
+        // than the verified-first ranking alone intended.
+        engagementRate: preview.engagement_rate || 0,
+        avgLikes: preview.avg_likes || 0,
+        avgComments: preview.avg_comments || 0,
       });
     } catch (err: any) {
       setError(err?.message || t('InstagramHandleStep.errorUnavailable'));

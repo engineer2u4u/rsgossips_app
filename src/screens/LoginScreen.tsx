@@ -60,6 +60,12 @@ interface InstaProfile {
   followersCount?: number;
   followsCount?: number;
   mediaCount?: number;
+  /** Handle signup only — public engagement from instagram-lookup. The
+   *  OAuth path leaves these unset and gets real numbers from
+   *  refresh-instagram instead. */
+  engagementRate?: number;
+  avgLikes?: number;
+  avgComments?: number;
   accessToken?: string;
   tokenExpiresAt?: string;
 }
@@ -665,6 +671,13 @@ export default function LoginScreen() {
         createBody.followersCount = instaProfile.followersCount || 0;
         createBody.followsCount = instaProfile.followsCount || 0;
         createBody.mediaCount = instaProfile.mediaCount || 0;
+        // Only the handle step carries these. The OAuth path gets its
+        // engagement from refresh-instagram, which create-profile triggers
+        // when a token is present, so 0 here is correct for that path —
+        // create-profile writes them only when they are above zero.
+        createBody.engagementRate = instaProfile.engagementRate || 0;
+        createBody.avgLikes = instaProfile.avgLikes || 0;
+        createBody.avgComments = instaProfile.avgComments || 0;
         createBody.instagramAccessToken = instaProfile.accessToken || '';
         createBody.instagramTokenExpiresAt = instaProfile.tokenExpiresAt || '';
       }
